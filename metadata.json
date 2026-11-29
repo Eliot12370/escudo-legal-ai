@@ -1,0 +1,6 @@
+{
+  "name": "Escudo Legal AI",
+  "description": "Analizador inteligente de contratos, términos bancarios, facturas médicas y ofertas comerciales. Detecta cláusulas abusivas, traduce a español claro y redacta reclamos profesionales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
