@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { ChatMessage, LegalAnalysis, UploadedFileData } from '../types/legal';
 import { copyTextToClipboard } from './ResponseShieldCard';
+import { chatWithDocumentAgent } from '../services/geminiService';
 
 interface DocumentChatAgentProps {
   documentText: string;
@@ -60,41 +61,24 @@ export function DocumentChatAgent({
     setIsSending(true);
 
     try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: trimmed,
-          history: messages.map((m) => ({
-            role: m.role,
-            text:
-              m.role === 'model'
-                ? JSON.stringify({
-                    reply: m.text,
-                    updatedClaimMessage: m.updatedClaimMessage || '',
-                  })
-                : m.text,
-          })),
-          documentContext: {
-            text: documentText || undefined,
-            file: file
-              ? {
-                  name: file.name,
-                  mimeType: file.mimeType,
-                  data: file.data,
-                }
-              : undefined,
-            analysis,
-          },
-        }),
+      const data = await chatWithDocumentAgent({
+        message: trimmed,
+        history: messages.map((m) => ({
+          role: m.role,
+          text:
+            m.role === 'model'
+              ? JSON.stringify({
+                  reply: m.text,
+                  updatedClaimMessage: m.updatedClaimMessage || '',
+                })
+              : m.text,
+        })),
+        documentContext: {
+          text: documentText || undefined,
+          file,
+          analysis,
+        },
       });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(
-          data.error || 'No se pudo obtener respuesta del agente.'
-        );
-      }
 
       const botMsg: ChatMessage = {
         id: `model-${Date.now()}`,

@@ -7,6 +7,7 @@ import { RedAlertsSection } from './components/RedAlertsSection';
 import { PlainSpanishSection } from './components/PlainSpanishSection';
 import { ResponseShieldCard } from './components/ResponseShieldCard';
 import { DocumentChatAgent } from './components/DocumentChatAgent';
+import { analyzeDocumentWithGemini } from './services/geminiService';
 import { LegalAnalysis, UploadedFileData } from './types/legal';
 
 export default function App() {
@@ -24,29 +25,12 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch('/api/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: text.trim() || undefined,
-          file: file
-            ? {
-                name: file.name,
-                mimeType: file.mimeType,
-                data: file.data,
-              }
-            : undefined,
-        }),
+      const result = await analyzeDocumentWithGemini({
+        text: text.trim() || undefined,
+        file,
       });
 
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(
-          data.error || 'Ocurrió un error al analizar el documento.'
-        );
-      }
-
-      setAnalysis(data as LegalAnalysis);
+      setAnalysis(result);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(
