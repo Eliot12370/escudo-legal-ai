@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { ChatMessage, LegalAnalysis, UploadedFileData } from '../types/legal';
 import { copyTextToClipboard } from './ResponseShieldCard';
-import { chatWithDocumentAgent } from '../services/geminiService';
+import { chatWithDocumentAgent } from '../services/apiService';
 
 interface DocumentChatAgentProps {
   documentText: string;

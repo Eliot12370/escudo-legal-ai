@@ -7,7 +7,7 @@ import { RedAlertsSection } from './components/RedAlertsSection';
 import { PlainSpanishSection } from './components/PlainSpanishSection';
 import { ResponseShieldCard } from './components/ResponseShieldCard';
 import { DocumentChatAgent } from './components/DocumentChatAgent';
-import { analyzeDocumentWithGemini } from './services/geminiService';
+import { analyzeDocument } from './services/apiService';
 import { LegalAnalysis, UploadedFileData } from './types/legal';
 
 export default function App() {
@@ -25,7 +25,7 @@ export default function App() {
     setError(null);
 
     try {
-      const result = await analyzeDocumentWithGemini({
+      const result = await analyzeDocument({
         text: text.trim() || undefined,
         file,
       });
